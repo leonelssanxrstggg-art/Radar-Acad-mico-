@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar Académico</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #0e0e11;
+      --border: #222228;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+    .hidden { display: none; }
+    .btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 0;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: #ffffff; color: #000000; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-top: 12px;
+    }
+    .form-label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    input[type="password"] {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #15151a;
+      color: var(--text);
+    }
+    .error { color: var(--rose); font-size: 13px; margin-top: 8px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--emerald);
+      margin-bottom: 12px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--emerald);
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section id="loginScreen" class="card">
+      <h1 style="margin: 0 0 6px;">Radar Académico</h1>
+      <p style="margin: 0 0 20px; color: var(--muted);">Panel base listo para probar navegación.</p>
+
+      <button type="button" onclick="enterAsStudent()" class="btn btn-primary">
+        Entrar como Alumno
+      </button>
+
+      <button type="button" onclick="toggleHostBox()" class="btn btn-secondary">
+        Acceso para Anfitrión / Encargado
+      </button>
+
+      <div id="hostLoginBox" class="hidden" style="margin-top: 14px;">
+        <label for="hostPassword" class="form-label">Contraseña de encargado</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="password" id="hostPassword" placeholder="Escribe la clave" />
+          <button type="button" onclick="enterAsHost()" class="btn btn-primary" style="width: auto;">
+            Entrar
+          </button>
+        </div>
+        <p id="loginError" class="error hidden">Clave incorrecta. Usa radar2026 o ajusta el código.</p>
+      </div>
+    </section>
+
+    <section id="mainApp" class="hidden">
+      <header class="card">
+        <div class="badge">
+          <span class="pulse-dot"></span>
+          <span id="roleLabel">Modo Alumno</span>
+        </div>
+        <h2 style="margin: 0 0 6px;">Radar Académico activo</h2>
+        <p style="margin: 0; color: var(--muted);">
+          La navegación base ya funciona. Cuando estés en laptop puedes pegar aquí tus materias, tareas y horario.
+        </p>
+        <button type="button" onclick="logoutToLogin()" class="btn btn-secondary">
+          Volver al acceso
+        </button>
+      </header>
+    </section>
+  </div>
+
+  <script>
+    function enterAsStudent() {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+      document.getElementById("roleLabel").textContent = "Modo Alumno";
+    }
+
+    function toggleHostBox() {
+      document.getElementById("hostLoginBox").classList.toggle("hidden");
+      document.getElementById("loginError").classList.add("hidden");
+    }
+
+    function enterAsHost() {
+      const pass = document.getElementById("hostPassword").value.trim();
+      const err = document.getElementById("loginError");
+      if (pass === "radar2026") {
+        err.classList.add("hidden");
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("mainApp").classList.remove("hidden");
+        document.getElementById("roleLabel").textContent = "Modo Anfitrión / Encargado";
+      } else {
+        err.classList.remove("hidden");
+      }
+    }
+
+    function logoutToLogin() {
+      document.getElementById("mainApp").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
